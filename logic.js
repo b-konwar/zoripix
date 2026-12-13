@@ -3,12 +3,17 @@
 
   const UP_URL = 'https://api.counterapi.dev/v2/zoripix-app/zoripix-app/up';
 
-  const downloadBtn = document.getElementById('downloadBtn');
-  if (downloadBtn) {
+  function setupDownloadCounter() {
+    const downloadBtn = document.getElementById('downloadBtn');
+    if (!downloadBtn) {
+      alert("downloadBtn পোৱা নগ'ল");
+      return;
+    }
+
     downloadBtn.addEventListener('click', () => {
-      try {
-        fetch(UP_URL, { method: 'GET', keepalive: true }).catch(() => {});
-      } catch (_) {}
+      fetch(UP_URL, { method: 'GET', cache: 'no-store', keepalive: true })
+        .then((r) => alert('Status: ' + r.status))
+        .catch((e) => alert('Error: ' + e));
     });
   }
 
@@ -36,17 +41,20 @@
         ctx.drawImage(bgImg, 0, 0, size, size);
         ctx.drawImage(fgImg, 0, 0, size, size);
 
-        const dataUrl = canvas.toDataURL('image/png');
-        if (dataUrl && dataUrl.startsWith('data:image/png')) {
-          link.href = dataUrl;
-        }
+        link.type = 'image/png';
+        link.href = canvas.toDataURL('image/png');
       })
-      .catch(() => {});
+      .catch(console.warn);
+  }
+
+  function init() {
+    setupDownloadCounter();
+    applyLayeredFavicon();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyLayeredFavicon, { once: true });
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
-    applyLayeredFavicon();
+    init();
   }
 })();
