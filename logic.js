@@ -5,15 +5,11 @@
 
   function setupDownloadCounter() {
     const downloadBtn = document.getElementById('downloadBtn');
-    if (!downloadBtn) {
-      alert("downloadBtn পোৱা নগ'ল");
-      return;
-    }
+    if (!downloadBtn) return;
 
     downloadBtn.addEventListener('click', () => {
       fetch(UP_URL, { method: 'GET', cache: 'no-store', keepalive: true })
-        .then((r) => alert('Status: ' + r.status))
-        .catch((e) => alert('Error: ' + e));
+        .catch(console.warn);
     });
   }
 
