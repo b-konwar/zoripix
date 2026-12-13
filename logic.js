@@ -2,17 +2,17 @@
   'use strict';
 
   const WORKSPACE = 'zoripix-app';
-  const COUNTER_NAME = 'zoripix'; // CounterAPI-ত বনোৱা Counter-টোৰ নাম/slug ইয়াত দিবা
-  const API_KEY = ''; // Private counter হ'লে Bearer token ইয়াত দিবা, নহ'লে খালী থাকিব
+  const COUNTER_SLUG = 'zoripix-app';
+  const API_KEY = ''; // তোমার কপি করা API Token এখানে বসাও
 
-  const UP_URL = `https://api.counterapi.dev/v2/${encodeURIComponent(WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/up`;
+  const UP_URL = `https://api.counterapi.dev/v2/${encodeURIComponent(WORKSPACE)}/${encodeURIComponent(COUNTER_SLUG)}/up`;
 
   const downloadBtn = document.getElementById('downloadBtn');
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       try {
-        if (sessionStorage.getItem('zoripix_dl_v2')) return;
-        sessionStorage.setItem('zoripix_dl_v2', '1');
+        if (sessionStorage.getItem('zoripix_dl_v2_sent')) return;
+        sessionStorage.setItem('zoripix_dl_v2_sent', '1');
       } catch (_) {}
 
       const headers = {};
@@ -24,7 +24,7 @@
     });
   }
 
-  // icon_bg.webp + icon_fg.webp মৰ্জ কৰি favicon বনোৱা
+  // icon_bg.webp + icon_fg.webp মার্জ করে favicon তৈরি
   function applyLayeredFavicon() {
     const link = document.getElementById('dynamicFavicon');
     if (!link) return;
@@ -63,3 +63,4 @@
     applyLayeredFavicon();
   }
 })();
+                 
