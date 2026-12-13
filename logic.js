@@ -3,26 +3,17 @@
 
   const BASE_ENDPOINT = 'https://api.counterapi.dev/v2/zoripix-app/zoripix-app';
   const UP_URL = `${BASE_ENDPOINT}/up`;
-  const API_KEY = 'ut_o4vpSKEL01eofZMGnzuxue2iN6rNpe8ChRaf0NdC';
 
   const downloadBtn = document.getElementById('downloadBtn');
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       try {
-        if (sessionStorage.getItem('zoripix_dl_v2_sent')) return;
-        sessionStorage.setItem('zoripix_dl_v2_sent', '1');
-      } catch (_) {}
-
-      const headers = {};
-      if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
-
-      try {
-        fetch(UP_URL, { method: 'GET', headers, keepalive: true }).catch(() => {});
+        fetch(UP_URL, { method: 'GET', keepalive: true }).catch(() => {});
       } catch (_) {}
     });
   }
 
-  // icon_bg.webp + icon_fg.webp মার্জ করে favicon তৈরি
+  // icon_bg.webp + icon_fg.webp মৰ্জ কৰি favicon বনোৱা
   function applyLayeredFavicon() {
     const link = document.getElementById('dynamicFavicon');
     if (!link) return;
