@@ -1,8 +1,7 @@
 (() => {
   'use strict';
 
-  const BASE_ENDPOINT = 'https://api.counterapi.dev/v2/zoripix-app/zoripix-app';
-  const UP_URL = `${BASE_ENDPOINT}/up`;
+  const UP_URL = 'https://api.counterapi.dev/v2/zoripix-app/zoripix-app/up';
 
   const downloadBtn = document.getElementById('downloadBtn');
   if (downloadBtn) {
@@ -13,7 +12,6 @@
     });
   }
 
-  // icon_bg.webp + icon_fg.webp মৰ্জ কৰি favicon বনোৱা
   function applyLayeredFavicon() {
     const link = document.getElementById('dynamicFavicon');
     if (!link) return;
