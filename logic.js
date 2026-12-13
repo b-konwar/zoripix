@@ -1,22 +1,30 @@
 (() => {
   'use strict';
-  const COUNTER_UP_URL = 'https://api.counterapi.dev/v1/your-namespace/zoripix/up';
+
+  const WORKSPACE = 'zoripix-app';
+  const COUNTER_NAME = 'zoripix'; // CounterAPI-ত বনোৱা Counter-টোৰ নাম/slug ইয়াত দিবা
+  const API_KEY = ''; // Private counter হ'লে Bearer token ইয়াত দিবা, নহ'লে খালী থাকিব
+
+  const UP_URL = `https://api.counterapi.dev/v2/${encodeURIComponent(WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/up`;
 
   const downloadBtn = document.getElementById('downloadBtn');
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       try {
-        if (sessionStorage.getItem('zoripix_dl_up_sent')) return;
-        sessionStorage.setItem('zoripix_dl_up_sent', '1');
+        if (sessionStorage.getItem('zoripix_dl_v2')) return;
+        sessionStorage.setItem('zoripix_dl_v2', '1');
       } catch (_) {}
 
+      const headers = {};
+      if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
+
       try {
-        fetch(COUNTER_UP_URL, { keepalive: true }).catch(() => {});
+        fetch(UP_URL, { method: 'GET', headers, keepalive: true }).catch(() => {});
       } catch (_) {}
     });
   }
 
-  // Combine icon_bg.webp + icon_fg.webp into a single favicon image
+  // icon_bg.webp + icon_fg.webp মৰ্জ কৰি favicon বনোৱা
   function applyLayeredFavicon() {
     const link = document.getElementById('dynamicFavicon');
     if (!link) return;
@@ -46,9 +54,7 @@
           link.href = dataUrl;
         }
       })
-      .catch(() => {
-        // Fallback already set to icon_fg.webp in HTML
-      });
+      .catch(() => {});
   }
 
   if (document.readyState === 'loading') {
