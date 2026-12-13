@@ -1,0 +1,59 @@
+(() => {
+  'use strict';
+  const COUNTER_UP_URL = 'https://api.counterapi.dev/v1/your-namespace/zoripix/up';
+
+  const downloadBtn = document.getElementById('downloadBtn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      try {
+        if (sessionStorage.getItem('zoripix_dl_up_sent')) return;
+        sessionStorage.setItem('zoripix_dl_up_sent', '1');
+      } catch (_) {}
+
+      try {
+        fetch(COUNTER_UP_URL, { keepalive: true }).catch(() => {});
+      } catch (_) {}
+    });
+  }
+
+  // Combine icon_bg.webp + icon_fg.webp into a single favicon image
+  function applyLayeredFavicon() {
+    const link = document.getElementById('dynamicFavicon');
+    if (!link) return;
+
+    const loadImg = (src) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+
+    Promise.all([loadImg('icon_bg.webp'), loadImg('icon_fg.webp')])
+      .then(([bgImg, fgImg]) => {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.drawImage(bgImg, 0, 0, size, size);
+        ctx.drawImage(fgImg, 0, 0, size, size);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        if (dataUrl && dataUrl.startsWith('data:image/png')) {
+          link.href = dataUrl;
+        }
+      })
+      .catch(() => {
+        // Fallback already set to icon_fg.webp in HTML
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyLayeredFavicon, { once: true });
+  } else {
+    applyLayeredFavicon();
+  }
+})();
