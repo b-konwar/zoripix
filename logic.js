@@ -3,7 +3,7 @@
 
   const WORKSPACE = 'zoripix-app';
   const COUNTER_SLUG = 'zoripix-app';
-  const API_KEY = ''; // তোমার কপি করা API Token এখানে বসাও
+  const API_KEY = 'ut_o4vpSKEL01eofZMGnzuxue2iN6rNpe8ChRaf0NdC';
 
   const UP_URL = `https://api.counterapi.dev/v2/${encodeURIComponent(WORKSPACE)}/${encodeURIComponent(COUNTER_SLUG)}/up`;
 
