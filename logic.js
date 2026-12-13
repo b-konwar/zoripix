@@ -1,11 +1,9 @@
 (() => {
   'use strict';
 
-  const WORKSPACE = 'zoripix-app';
-  const COUNTER_SLUG = 'zoripix-app';
+  const BASE_ENDPOINT = 'https://api.counterapi.dev/v2/zoripix-app/zoripix-app';
+  const UP_URL = `${BASE_ENDPOINT}/up`;
   const API_KEY = 'ut_o4vpSKEL01eofZMGnzuxue2iN6rNpe8ChRaf0NdC';
-
-  const UP_URL = `https://api.counterapi.dev/v2/${encodeURIComponent(WORKSPACE)}/${encodeURIComponent(COUNTER_SLUG)}/up`;
 
   const downloadBtn = document.getElementById('downloadBtn');
   if (downloadBtn) {
@@ -63,4 +61,3 @@
     applyLayeredFavicon();
   }
 })();
-                 
